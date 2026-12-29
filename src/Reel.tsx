@@ -49,7 +49,7 @@ const STEPS = [
   {cut: 30, a: 's1a', b: 's1b', l1: 'TERIMA', l2: 'PERANTI POS'},
   {cut: 45, a: 's2a', b: 's2b', l1: 'KENAL FUNGSI', l2: '& BUTANG'},
   {cut: 45, a: 's3a', b: 's3b', l1: 'BELAJAR GUNA', l2: 'DASHBOARD'},
-  {cut: 45, a: 's4a', b: 's4b', l1: 'BIMBINGAN TERUS DARI', l2: 'TEAM SEMART'},
+  {cut: 45, a: 's4b', b: 's4a', l1: 'BIMBINGAN TERUS DARI', l2: 'TEAM SEMART'},
 ];
 const Step: React.FC<{i: number}> = ({i}) => {
   const s = STEPS[i]; const f = useCurrentFrame(); const pop = usePop(3, 11, 210);
