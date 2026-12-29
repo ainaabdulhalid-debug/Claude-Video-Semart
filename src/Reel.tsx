@@ -40,10 +40,8 @@ const Title = () => <AbsoluteFill>
   <SafeBox style={{paddingTop: 30}}>
     <Big text="PROGRAM" size={100} delay={1} stagger={0.6} />
     <div style={{marginTop: -14}}><Big text="BESEMART 2.0" size={146} delay={4} stagger={0.6} /></div>
-    <div style={{marginTop: 14, display: 'flex', gap: 8}}>
-      <Plate bg={C.red} color={C.white} size={64} delay={10}>KELANTAN</Plate>
-      <Plate bg={C.teal} color={C.white} size={64} delay={14} from="r">NOV 2026</Plate>
-    </div>
+    <Plate bg={C.red} color={C.white} size={66} delay={8} style={{marginTop: 12}}>SESI ONBOARDING COHORT 2</Plate>
+    <Plate bg={C.teal} color={C.white} size={46} delay={13} from="r" style={{marginTop: 6}}>KELANTAN · NOV 2026</Plate>
   </SafeBox>
 </AbsoluteFill>;
 
@@ -61,8 +59,9 @@ const Step: React.FC<{i: number}> = ({i}) => {
     <Sequence durationInFrames={s.cut}><Clip src={s.a} dur={s.cut} /></Sequence>
     <Sequence from={s.cut} durationInFrames={90 - s.cut}><Clip src={s.b} dur={90 - s.cut} /></Sequence>
     <Scrim o={0.7} />
-    <SafeBox style={{paddingTop: 26}}>
-      <div style={{display: 'flex', gap: 16, marginBottom: 34}}>
+    <SafeBox style={{paddingTop: 8}}>
+      <Plate bg={C.white} color={C.red} size={40} delay={i === 0 ? 0 : -30} rot={0} style={{marginBottom: 20}}>SESI ONBOARDING COHORT 2</Plate>
+      <div style={{display: 'flex', gap: 16, marginBottom: 26}}>
         {STEPS.map((_, k) => <div key={k} style={{width: 120, height: 14, borderRadius: 7, background: 'rgba(255,255,255,.35)', overflow: 'hidden'}}>
           <div style={{height: '100%', borderRadius: 7, background: C.white, width: `${k < i ? 100 : k > i ? 0 : interpolate(f, [0, 88], [0, 100], cl)}%`}} /></div>)}
       </div>
@@ -107,7 +106,7 @@ const Done = () => {
         </div>
       </div>
       <div style={{marginTop: 16}}><Big text="SEMUA PESERTA" size={118} delay={10} stagger={0.8} /></div>
-      <Plate bg={C.red} color={C.white} size={70} delay={40} style={{marginTop: 4}}>SELESAI ONBOARDING</Plate>
+      <Plate bg={C.red} color={C.white} size={62} delay={40} style={{marginTop: 4}}>COHORT 2 SELESAI ONBOARDING</Plate>
     </SafeBox>
   </AbsoluteFill>;
 };
