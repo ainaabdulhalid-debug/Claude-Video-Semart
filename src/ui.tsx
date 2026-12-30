@@ -51,8 +51,8 @@ export const Big: React.FC<{text: string; size: number; delay?: number; color?: 
   </div>;
 };
 
-/** Header watermark: centred on the full 1080px frame, just under the app's top tab bar. */
-export const Watermark = () => <div style={{position: 'absolute', top: 160, left: 0, width: 1080, display: 'flex', justifyContent: 'center', opacity: 0.55}}>
+/** Header watermark: centred on the full 1080px frame, near the top edge (above the strict safe zone, by request). */
+export const Watermark = () => <div style={{position: 'absolute', top: 70, left: 0, width: 1080, display: 'flex', justifyContent: 'center', opacity: 0.55}}>
   <Img src={staticFile('brand/semart-logo.svg')} style={{height: 46, transform: 'translateX(2px)', filter: 'brightness(0) invert(1)'}} />
 </div>;
 
