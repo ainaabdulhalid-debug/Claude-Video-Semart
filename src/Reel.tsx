@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Easing, Img, interpolate, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {C} from './theme';
-import {Big, Clip, Confetti, Flash, Icon, Plate, SafeBox, SafeGuide, Scrim, usePop} from './ui';
+import {Big, Clip, Confetti, Flash, Icon, Plate, SafeBox, SafeGuide, Scrim, usePop, Watermark} from './ui';
 
 export const TOTAL = 900; // 30s @30fps. 120 BPM = 15 frames per beat; every cut sits on a beat.
 const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -37,7 +37,7 @@ const Cheer = () => <AbsoluteFill>
 const Title = () => <AbsoluteFill>
   <Clip src="title" dur={60} />
   <Scrim /><Flash color={C.teal} />
-  <SafeBox style={{paddingTop: 30}}>
+  <SafeBox style={{paddingTop: 0}}>
     <Big text="PROGRAM" size={100} delay={1} stagger={0.6} />
     <div style={{marginTop: -14}}><Big text="BESEMART 2.0" size={146} delay={4} stagger={0.6} /></div>
     <Plate bg={C.red} color={C.white} size={66} delay={8} style={{marginTop: 12}}>SESI ONBOARDING COHORT 2</Plate>
@@ -59,13 +59,13 @@ const Step: React.FC<{i: number}> = ({i}) => {
     <Sequence durationInFrames={s.cut}><Clip src={s.a} dur={s.cut} /></Sequence>
     <Sequence from={s.cut} durationInFrames={90 - s.cut}><Clip src={s.b} dur={90 - s.cut} /></Sequence>
     <Scrim o={0.7} />
-    <SafeBox style={{paddingTop: 8}}>
-      <Plate bg={C.white} color={C.red} size={40} delay={i === 0 ? 0 : -30} rot={0} style={{marginBottom: 20}}>SESI ONBOARDING COHORT 2</Plate>
-      <div style={{display: 'flex', gap: 16, marginBottom: 26}}>
+    <SafeBox>
+      <Plate bg={C.white} color={C.red} size={40} delay={i === 0 ? 0 : -30} rot={0} style={{marginBottom: 14}}>SESI ONBOARDING COHORT 2</Plate>
+      <div style={{display: 'flex', gap: 16, marginBottom: 18}}>
         {STEPS.map((_, k) => <div key={k} style={{width: 120, height: 14, borderRadius: 7, background: 'rgba(255,255,255,.35)', overflow: 'hidden'}}>
           <div style={{height: '100%', borderRadius: 7, background: C.white, width: `${k < i ? 100 : k > i ? 0 : interpolate(f, [0, 88], [0, 100], cl)}%`}} /></div>)}
       </div>
-      <div style={{width: 740, boxSizing: 'border-box', background: C.teal, border: `5px solid ${C.white}`, borderRadius: 30, padding: '30px 36px', display: 'flex', alignItems: 'center', gap: 34, transform: `translateX(${x}px)`, opacity: o, boxShadow: '0 18px 50px rgba(0,0,0,.35)'}}>
+      <div style={{width: 740, boxSizing: 'border-box', background: C.teal, border: `5px solid ${C.white}`, borderRadius: 30, padding: '22px 36px', display: 'flex', alignItems: 'center', gap: 34, transform: `translateX(${x}px)`, opacity: o, boxShadow: '0 18px 50px rgba(0,0,0,.35)'}}>
         <div style={{position: 'relative', width: 150, height: 150, flexShrink: 0, borderRadius: 75, background: C.red, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${pop}) rotate(${(1 - pop) * -90}deg)`}}>
           <Icon kind={i} />
           <div style={{position: 'absolute', right: -14, top: -14, width: 62, height: 62, borderRadius: 31, background: C.white, color: C.red, fontFamily: 'Anton', fontSize: 40, lineHeight: '62px', textAlign: 'center'}}>{i + 1}</div>
@@ -95,8 +95,8 @@ const Done = () => {
   return <AbsoluteFill>
     <Clip src="done" dur={105} from={1} to={1.08} /><Scrim o={0.85} />
     {f >= 39 && <Confetti delay={39} n={60} />}
-    <SafeBox style={{paddingTop: 6}}>
-      <div style={{position: 'relative', width: 300, height: 300, transform: `scale(${1 + Math.sin(Math.min(1, chk) * Math.PI) * 0.12})`}}>
+    <SafeBox>
+      <div style={{position: 'relative', width: 300, height: 300, margin: '-18px 0 -26px', transform: `scale(${0.84 + Math.sin(Math.min(1, chk) * Math.PI) * 0.12})`}}>
         <svg width={300} height={300} style={{position: 'absolute', transform: 'rotate(-90deg)'}}>
           <circle cx={150} cy={150} r={R} fill="rgba(4,64,62,.75)" stroke="rgba(255,255,255,.3)" strokeWidth={24} />
           <circle cx={150} cy={150} r={R} fill="none" stroke={p >= 100 ? C.lime : C.white} strokeWidth={24} strokeLinecap="round" strokeDasharray={L} strokeDashoffset={L * (1 - p / 100)} />
@@ -147,6 +147,9 @@ export const Reel: React.FC<{music: boolean; showSafeZone: boolean}> = ({music, 
   <Sequence from={T.montage} durationInFrames={120}><Montage /></Sequence>
   <Sequence from={T.done} durationInFrames={105}><Done /></Sequence>
   <Sequence from={T.end} durationInFrames={105}><End /></Sequence>
+
+  {/* Watermark until the end card, which carries the full logo. */}
+  <Sequence durationInFrames={T.end}><Watermark /></Sequence>
 
   {/* Real room audio: the count and the cheer run continuously under the picture cut. */}
   <Sequence durationInFrames={165}><Audio src={staticFile('clips/hook.mp4')} volume={(f) => interpolate(f, [0, 4, 75, 80, 140, 165], [0, 1.6, 1.6, 1, .8, 0], cl)} /></Sequence>
