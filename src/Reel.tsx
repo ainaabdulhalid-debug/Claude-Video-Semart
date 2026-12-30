@@ -45,11 +45,11 @@ const Title = () => <AbsoluteFill>
   </SafeBox>
 </AbsoluteFill>;
 
+const STEP = 120;
 const STEPS = [
-  {cut: 30, a: 's1a', b: 's1b', l1: 'TERIMA', l2: 'PERANTI POS'},
-  {cut: 45, a: 's2a', b: 's2b', l1: 'KENAL FUNGSI', l2: '& BUTANG'},
-  {cut: 45, a: 's3a', b: 's3b', l1: 'BELAJAR GUNA', l2: 'DASHBOARD'},
-  {cut: 45, a: 's4b', b: 's4a', l1: 'BIMBINGAN TERUS DARI', l2: 'TEAM SEMART'},
+  {icon: 1, cut: 60, a: 's2a', b: 's2b', l1: 'KENAL FUNGSI', l2: 'SISTEM SEMART'},
+  {icon: 2, cut: 60, a: 's3a', b: 's3b', l1: 'BELAJAR GUNA', l2: 'DASHBOARD'},
+  {icon: 3, cut: 45, a: 's4b', b: 's4a', l1: 'BIMBINGAN TERUS DARI', l2: 'TEAM SEMART'},
 ];
 const Step: React.FC<{i: number}> = ({i}) => {
   const s = STEPS[i]; const f = useCurrentFrame(); const pop = usePop(3, 11, 210);
@@ -57,17 +57,17 @@ const Step: React.FC<{i: number}> = ({i}) => {
   const o = interpolate(f, [0, 5], [0, 1], cl);
   return <AbsoluteFill>
     <Sequence durationInFrames={s.cut}><Clip src={s.a} dur={s.cut} /></Sequence>
-    <Sequence from={s.cut} durationInFrames={90 - s.cut}><Clip src={s.b} dur={90 - s.cut} /></Sequence>
+    <Sequence from={s.cut} durationInFrames={STEP - s.cut}><Clip src={s.b} dur={STEP - s.cut} /></Sequence>
     <Scrim o={0.7} />
     <SafeBox>
       <Plate bg={C.white} color={C.red} size={40} delay={i === 0 ? 0 : -30} rot={0} style={{marginBottom: 14}}>SESI ONBOARDING COHORT 2</Plate>
       <div style={{display: 'flex', gap: 16, marginBottom: 18}}>
-        {STEPS.map((_, k) => <div key={k} style={{width: 120, height: 14, borderRadius: 7, background: 'rgba(255,255,255,.35)', overflow: 'hidden'}}>
-          <div style={{height: '100%', borderRadius: 7, background: C.white, width: `${k < i ? 100 : k > i ? 0 : interpolate(f, [0, 88], [0, 100], cl)}%`}} /></div>)}
+        {STEPS.map((_, k) => <div key={k} style={{width: 165, height: 14, borderRadius: 7, background: 'rgba(255,255,255,.35)', overflow: 'hidden'}}>
+          <div style={{height: '100%', borderRadius: 7, background: C.white, width: `${k < i ? 100 : k > i ? 0 : interpolate(f, [0, STEP - 2], [0, 100], cl)}%`}} /></div>)}
       </div>
       <div style={{width: 740, boxSizing: 'border-box', background: C.teal, border: `5px solid ${C.white}`, borderRadius: 30, padding: '22px 36px', display: 'flex', alignItems: 'center', gap: 34, transform: `translateX(${x}px)`, opacity: o, boxShadow: '0 18px 50px rgba(0,0,0,.35)'}}>
         <div style={{position: 'relative', width: 150, height: 150, flexShrink: 0, borderRadius: 75, background: C.red, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${pop}) rotate(${(1 - pop) * -90}deg)`}}>
-          <Icon kind={i} />
+          <Icon kind={s.icon} />
           <div style={{position: 'absolute', right: -14, top: -14, width: 62, height: 62, borderRadius: 31, background: C.white, color: C.red, fontFamily: 'Anton', fontSize: 40, lineHeight: '62px', textAlign: 'center'}}>{i + 1}</div>
         </div>
         <div style={{color: C.white, whiteSpace: 'nowrap'}}>
@@ -132,8 +132,8 @@ const End = () => {
 const SFX: [string, number, number][] = [
   ['pop', 10, .55], ['pop', 34, .6], ['pop', 54, .7], ['riser', 40, .3],
   ['impact', 75, .75], ['whoosh', 144, .4], ['pop', 160, .35], ['pop', 164, .35],
-  ...[0, 1, 2, 3].flatMap((i): [string, number, number][] => [['whoosh', 204 + i * 90, .45], ['pop', 214 + i * 90, .4], ['click', 210 + STEPS[i].cut + i * 90, .4]]),
-  ['printer', 222, .28], ['click', 312, .4], ['click', 319, .4], ['kaching', 405, .22],
+  ...[0, 1, 2].flatMap((i): [string, number, number][] => [['whoosh', 204 + i * STEP, .45], ['pop', 214 + i * STEP, .4], ['click', 210 + STEPS[i].cut + i * STEP, .4]]),
+  ['click', 225, .4], ['click', 232, .4], ['kaching', 345, .22],
   ...[0, 1, 2, 3].map((i): [string, number, number] => ['whoosh', 564 + i * 30, .4]),
   ['riser', 693, .28], ...Array.from({length: 11}, (_, i): [string, number, number] => ['tick', 696 + i * 3, .2]),
   ['ding', 729, .5], ['whoosh', 789, .5], ['impact', 795, .3], ['pop', 809, .4], ['kaching', 822, .22],
@@ -143,7 +143,7 @@ export const Reel: React.FC<{music: boolean; showSafeZone: boolean}> = ({music, 
   <Sequence from={T.hook} durationInFrames={75}><Hook /></Sequence>
   <Sequence from={T.cheer} durationInFrames={75}><Cheer /></Sequence>
   <Sequence from={T.title} durationInFrames={60}><Title /></Sequence>
-  {STEPS.map((_, i) => <Sequence key={i} from={T.steps + i * 90} durationInFrames={90}><Step i={i} /></Sequence>)}
+  {STEPS.map((_, i) => <Sequence key={i} from={T.steps + i * STEP} durationInFrames={STEP}><Step i={i} /></Sequence>)}
   <Sequence from={T.montage} durationInFrames={120}><Montage /></Sequence>
   <Sequence from={T.done} durationInFrames={105}><Done /></Sequence>
   <Sequence from={T.end} durationInFrames={105}><End /></Sequence>
