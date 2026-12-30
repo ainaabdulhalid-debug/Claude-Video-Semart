@@ -51,14 +51,13 @@ export const Big: React.FC<{text: string; size: number; delay?: number; color?: 
   </div>;
 };
 
-/** Height reserved for the logo watermark at the top of the safe zone. */
-const WM = 52;
-export const Watermark = () => <div style={{position: 'absolute', top: SAFE.top + 4, left: 102, width: 800, textAlign: 'center', opacity: 0.55}}>
-  <Img src={staticFile('brand/semart-logo.svg')} style={{height: 40, filter: 'brightness(0) invert(1)'}} />
+/** Header watermark: centred on the full 1080px frame, just under the app's top tab bar. */
+export const Watermark = () => <div style={{position: 'absolute', top: 160, left: 0, width: 1080, display: 'flex', justifyContent: 'center', opacity: 0.55}}>
+  <Img src={staticFile('brand/semart-logo.svg')} style={{height: 46, transform: 'translateX(2px)', filter: 'brightness(0) invert(1)'}} />
 </div>;
 
 export const SafeBox: React.FC<{children: React.ReactNode; style?: React.CSSProperties}> = ({children, style}) =>
-  <div style={{position: 'absolute', top: SAFE.top + WM, height: SAFE.bottom - SAFE.top - WM, left: 102, width: 800, display: 'flex', flexDirection: 'column', alignItems: 'center', ...style}}>{children}</div>;
+  <div style={{position: 'absolute', top: SAFE.top + 8, height: SAFE.bottom - SAFE.top - 8, left: 140, width: 800, display: 'flex', flexDirection: 'column', alignItems: 'center', ...style}}>{children}</div>;
 
 export const Confetti: React.FC<{delay?: number; n?: number}> = ({delay = 0, n = 70}) => {
   const f = useCurrentFrame() - delay; if (f < 0) return null;
