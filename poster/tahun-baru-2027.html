@@ -56,6 +56,8 @@ h1{font:400 62px/1.15 Anton;letter-spacing:.5px}
 const q=new URLSearchParams(location.search),H=+q.get('h')||1350;
 const R=document.documentElement.style;R.setProperty('--h',H+'px');
 R.setProperty('--s',H>1500?1.08:1);R.setProperty('--top',(H>1500?H-1350-200:0)+'px');
+if(q.get('lang')==='en'){const E={'RESIT NO. 2027':'RECEIPT NO. 2027','SELAMAT TAHUN BARU':'HAPPY NEW YEAR','Hari penuh peluang':'Days of opportunity','Bulan usaha tanpa henti':'Months of hustle','Impian yang lebih besar':'Even bigger dream','SEMOGA':'TOTAL','MURAH REZEKI!':'A GREAT YEAR!','2027 berjaya dicetak!':'2027 is ready!'};
+ document.documentElement.lang='en';document.querySelector('h1').style.fontSize='78px';let k=0;document.querySelectorAll('span,h1,text').forEach(e=>{if(E[e.textContent]){e.textContent=E[e.textContent];k++}});if(k!==8)throw Error('untranslated text')}
 let z=[];const n=30;for(let i=0;i<=n;i++)z.push(`${i/n*100}% ${i%2?14:0}px`);z.push('100% 100%','0 100%');R.setProperty('--zig',z.join(','));
 let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
 let b='',x=0;while(x<530){const w=3+Math.floor(rnd()*4)*3;if(x+w>530)break;b+=`<rect x="${x}" width="${w}" height="66" fill="#04403E"/>`;x+=w+4+Math.floor(rnd()*3)*3}
