@@ -18,7 +18,7 @@ bash scripts/cut_recap.sh <folder klip & foto recap 2026>
 bash scripts/render.sh Recap2026 semart-recap-2026
 ```
 
-- Teks & masa: `src/Recap.tsx`. Muzik: `music-recap.wav` (dijana oleh `npm run sfx`).
+- Teks & masa: `src/Recap.tsx`. Muzik asal: `scripts/make_recap_music.py` (prop `track`: `pop` atau `afro`).
 - Hanya media yang dirakam pada 2026 digunakan; logo penaja dikeluarkan melalui crop.
 
 ## Nota

@@ -175,7 +175,7 @@ const SFX: [string, number, number][] = [
   ['impact', T.cheer, .7], ['whoosh', T.end - 6, .5], ['impact', T.end, .3], ['pop', T.end + 13, .4], ['kaching', T.end + 26, .22],
 ];
 
-export const Recap: React.FC<{music: boolean; showSafeZone: boolean}> = ({music, showSafeZone}) => <AbsoluteFill style={{background: C.deep}}>
+export const Recap: React.FC<{music: boolean; showSafeZone: boolean; track?: 'pop' | 'afro'}> = ({music, showSafeZone, track = 'pop'}) => <AbsoluteFill style={{background: C.deep}}>
   <Sequence durationInFrames={75}><Hook /></Sequence>
   <Sequence from={T.title} durationInFrames={75}><Title /></Sequence>
   {CH.map((c, i) => <Sequence key={i} from={c.at} durationInFrames={c.dur}><Chapter c={c} i={i} /></Sequence>)}
@@ -191,7 +191,7 @@ export const Recap: React.FC<{music: boolean; showSafeZone: boolean}> = ({music,
   <Sequence from={270} durationInFrames={75}><Audio src={staticFile('clips/r_apr1.mp4')} volume={(f) => interpolate(f, [0, 1, 58, 72], [0, 1.5, 1.5, 0], cl)} /></Sequence>
   <Sequence from={435} durationInFrames={45}><Audio src={staticFile('clips/r_mei2.mp4')} volume={(f) => interpolate(f, [0, 5, 35, 45], [0, .5, .5, 0], cl)} /></Sequence>
   <Sequence from={T.count} durationInFrames={165}><Audio src={staticFile('clips/hook.mp4')} volume={(f) => interpolate(f, [0, 4, 75, 80, 140, 165], [0, 1.6, 1.6, 1, .8, 0], cl)} /></Sequence>
-  {music && <Audio src={staticFile('sfx/music-recap.wav')} volume={(f) => interpolate(f, [0, 74, 76, 256, 268, 328, 345, 1079, 1081, 1154, 1156], [.4, .4, .5, .5, .05, .05, .5, .5, .35, .35, .55], cl)} />}
+  {music && <Audio src={staticFile(`sfx/music-recap-${track}.wav`)} volume={(f) => interpolate(f, [0, 74, 76, 256, 268, 328, 345, 1079, 1081, 1154, 1156], [.4, .4, .55, .55, .07, .07, .55, .55, .4, .4, .6], cl)} />}
   {SFX.map(([n, at, v], i) => <Sequence key={i} from={at} durationInFrames={60}><Audio src={staticFile(`sfx/${n}.wav`)} volume={v} /></Sequence>)}
   {showSafeZone && <SafeGuide />}
 </AbsoluteFill>;

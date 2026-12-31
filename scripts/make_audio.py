@@ -88,4 +88,3 @@ def music(name,length,drops):
     x=np.stack([L,R],1)[:N]*side[:N,None]**.6
     x=np.tanh(x*1.3);x[-SR//2:]*=np.linspace(1,0,SR//2)[:,None];save(name,x,.85)
 music('music',30,[(2.5,26.5)])                 # Reel (30s)
-music('music-recap',45,[(2.5,36),(38.5,40.5)]) # Recap (45s), breakdown under the countdown
