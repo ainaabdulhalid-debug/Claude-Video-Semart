@@ -10,6 +10,19 @@ npm run render                                 # out/*.mp4 (dengan muzik & tanpa
 npm run studio                                 # sunting; hidupkan showSafeZone untuk lihat garisan
 ```
 
-- Teks & masa: `src/Reel.tsx`. Warna & safe zone: `src/theme.ts`.
+## Recap semart 2026 (45s)
+
+```
+bash scripts/cut_clips.sh <folder IMG_*.MOV Cohort 2>
+bash scripts/cut_recap.sh <folder klip & foto recap 2026>
+bash scripts/render.sh Recap2026 semart-recap-2026
+```
+
+- Teks & masa: `src/Recap.tsx`. Muzik: `music-recap.wav` (dijana oleh `npm run sfx`).
+- Hanya media yang dirakam pada 2026 digunakan; logo penaja dikeluarkan melalui crop.
+
+## Nota
+
+- Teks & masa reel onboarding: `src/Reel.tsx`. Warna & safe zone: `src/theme.ts`.
 - Safe zone (gabungan TikTok + IG Reels): x 65–940, y 270–1248.
 - Transkrip: `transcript.md`. Rakaman asal tidak disimpan dalam repo.
