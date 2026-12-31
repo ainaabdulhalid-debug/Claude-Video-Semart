@@ -168,7 +168,7 @@ const End = () => {
 const SFX: [string, number, number][] = [
   ...[0, 15, 30, 45, 60].map((t): [string, number, number] => ['click', t, .5]), ['riser', 40, .25],
   ['impact', 75, .6], ['pop', 79, .35], ['pop', 85, .35],
-  ...CH.flatMap((c, i): [string, number, number][] => [['whoosh', c.at - 6, .45], ['pop', c.at + 9, .4], ...(i ? [['tick', c.at + 18, .3] as [string, number, number]] : []), ...c.shots.slice(1).map((s): [string, number, number] => ['click', c.at + s.at, .45])]),
+  ...CH.flatMap((c, i): [string, number, number][] => [['whoosh', c.at - (i === 1 ? 14 : 6), .45], ...(i === 1 ? [] : [['pop', c.at + 9, .4] as [string, number, number]]), ...(i > 1 ? [['tick', c.at + 18, .3] as [string, number, number]] : []), ...c.shots.slice(1).map((s): [string, number, number] => ['click', c.at + s.at, .45])]),
   ['impact', 510, .5], ['ding', 520, .45], ['printer', 752, .4], ['kaching', 772, .25],
   ...M.map((_, i): [string, number, number] => ['whoosh', T.montage + i * 15 - 6, .35]),
   ['pop', T.count + 10, .55], ['pop', T.count + 34, .6], ['pop', T.count + 54, .7], ['riser', T.count + 39, .3],
@@ -188,10 +188,10 @@ export const Recap: React.FC<{music: boolean; showSafeZone: boolean}> = ({music,
   <Sequence durationInFrames={T.end}><Watermark /></Sequence>
 
   {/* Real room audio: the April quote, the May applause, then the countdown and cheer. */}
-  <Sequence from={270} durationInFrames={75}><Audio src={staticFile('clips/r_apr1.mp4')} volume={(f) => interpolate(f, [0, 1, 58, 72], [0, 2.4, 2.4, 0], cl)} /></Sequence>
+  <Sequence from={270} durationInFrames={75}><Audio src={staticFile('clips/r_apr1.mp4')} volume={(f) => interpolate(f, [0, 1, 58, 72], [0, 1.5, 1.5, 0], cl)} /></Sequence>
   <Sequence from={435} durationInFrames={45}><Audio src={staticFile('clips/r_mei2.mp4')} volume={(f) => interpolate(f, [0, 5, 35, 45], [0, .5, .5, 0], cl)} /></Sequence>
   <Sequence from={T.count} durationInFrames={165}><Audio src={staticFile('clips/hook.mp4')} volume={(f) => interpolate(f, [0, 4, 75, 80, 140, 165], [0, 1.6, 1.6, 1, .8, 0], cl)} /></Sequence>
-  {music && <Audio src={staticFile('sfx/music-recap.wav')} volume={(f) => interpolate(f, [0, 74, 76, 262, 270, 330, 345, 1079, 1081, 1154, 1156], [.4, .4, .5, .5, .13, .13, .5, .5, .35, .35, .55], cl)} />}
+  {music && <Audio src={staticFile('sfx/music-recap.wav')} volume={(f) => interpolate(f, [0, 74, 76, 256, 268, 328, 345, 1079, 1081, 1154, 1156], [.4, .4, .5, .5, .05, .05, .5, .5, .35, .35, .55], cl)} />}
   {SFX.map(([n, at, v], i) => <Sequence key={i} from={at} durationInFrames={60}><Audio src={staticFile(`sfx/${n}.wav`)} volume={v} /></Sequence>)}
   {showSafeZone && <SafeGuide />}
 </AbsoluteFill>;
