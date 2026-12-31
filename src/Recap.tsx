@@ -158,7 +158,7 @@ const End = () => {
     <Confetti delay={2} n={60} />
     <Sequence from={6}><Card src="group" w={860} h={505} rot={-2} dur={129} top={590} /></Sequence>
     <SafeBox>
-      <Big text="JUMPA LAGI" size={150} delay={4} /><Plate bg={C.white} color={C.red} size={80} delay={13} style={{marginTop: -8}}>TAHUN 2027!</Plate>
+      <Big text="SELAMAT" size={150} delay={4} /><Plate bg={C.white} color={C.red} size={80} delay={13} style={{marginTop: -8}}>TAHUN BARU 2027!</Plate>
     </SafeBox>
     <div style={{position: 'absolute', left: 0, width: 1080, top: 1142, display: 'flex', justifyContent: 'center', opacity: a, transform: `translateY(${(1 - a) * 50}px)`}}>
       <Img src={staticFile('brand/semart-logo.svg')} style={{height: 90, filter: 'brightness(0) invert(1)'}} /></div>
