@@ -80,7 +80,7 @@ const QUOTE = [
 ];
 const Quote = () => {
   const f = useCurrentFrame(); const ms = (f / 30) * 1000;
-  return <div style={{position: 'absolute', left: 90, width: 850, top: 1080, textAlign: 'center', fontFamily: 'OpenSans', fontWeight: 800, fontSize: 58, lineHeight: 1.3}}>
+  return <div style={{position: 'absolute', left: 90, width: 850, top: 1190, textAlign: 'center', fontFamily: 'OpenSans', fontWeight: 800, fontSize: 58, lineHeight: 1.3}}>
     <span style={{background: 'rgba(4,64,62,.88)', padding: '8px 22px', borderRadius: 18, boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone'}}>
       {QUOTE.map((w, i) => {
         const on = ms >= w.startMs; const cur = on && (i === QUOTE.length - 1 || ms < QUOTE[i + 1].startMs);

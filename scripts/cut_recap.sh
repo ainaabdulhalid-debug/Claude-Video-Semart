@@ -35,4 +35,5 @@ for n,(f,cx,y,w,a,b) in {
     im=im.crop((int(x),int(t),int(x+cw),int(t+ch))).resize((1300,round(1300/a)),Image.LANCZOS)
     ImageEnhance.Color(ImageEnhance.Brightness(im).enhance(b)).enhance(1.1).save(f'public/clips/p_{n}.jpg',quality=92)
 P
+python3 scripts/hide_whiteboard.py public/clips/r_apr1.mp4
 echo CUT_OK
