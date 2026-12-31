@@ -93,7 +93,7 @@ const Quote = () => {
 const Winner = () => {
   const s = usePop(0, 10, 200);
   return <><Confetti n={80} /><Flash color={C.lime} />
-    <div style={{position: 'absolute', left: 140, width: 800, top: 985, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+    <div style={{position: 'absolute', left: 140, width: 800, top: 1085, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
       <div style={{display: 'flex', alignItems: 'center', gap: 22}}>
         <svg width={120} height={120} viewBox="0 0 64 64" style={{transform: `scale(${s}) rotate(${(1 - s) * -60}deg)`, filter: 'drop-shadow(0 8px 16px rgba(0,0,0,.45))'}}>
           <path d="M18 8h28v14c0 10-6 16-14 16s-14-6-14-16z" fill="#FFC933" /><path d="M18 12H8c0 10 4 15 12 16M46 12h10c0 10-4 15-12 16" fill="none" stroke="#FFC933" strokeWidth="4" /><path d="M29 37h6v9h-6zM20 46h24v9H20z" fill="#FFC933" /><path d="M32 13l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" fill={C.red} />
