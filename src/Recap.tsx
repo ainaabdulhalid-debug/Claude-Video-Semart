@@ -13,12 +13,12 @@ const V = (src: string, at: number, dur: number): Shot => ({src, at, dur});
 
 const CH: Chapter[] = [
   {at: 150, dur: 120, month: 'FEB', l1: 'SESI ONBOARDING', l2: 'COHORT 1', shots: [P('feb1', 0, 30), P('feb2', 30, 45, 2), P('feb3', 75, 45, -2, 980, 549)]},
-  {at: 270, dur: 135, month: 'APR', l1: 'KELAS BISNES', l2: 'URUS DUNIA BISNES', shots: [V('r_apr1', 0, 75), P('apr', 75, 30, 2), V('r_apr2', 105, 30)]},
-  {at: 405, dur: 75, month: 'MEI', l1: 'KELAS CONTENT', l2: 'BINA VIDEO TIKTOK', shots: [V('r_mei1', 0, 30), V('r_mei2', 30, 45)]},
-  {at: 480, dur: 120, month: 'MEI', l1: 'KE PENTAS DUNIA', l2: 'WORLD SUMMIT AWARDS', shots: [V('r_wsa', 0, 120)]},
+  {at: 270, dur: 135, month: 'APR', l1: 'KELAS BISNES', l2: 'MENGURUS\nDUNIA BISNES', shots: [V('r_apr1', 0, 75), P('apr', 75, 30, 2), V('r_apr2', 105, 30)]},
+  {at: 405, dur: 75, month: 'MEI', l1: 'KELAS TIKTOK', l2: 'VIDEO CONTENT\nCREATION', shots: [V('r_mei1', 0, 30), V('r_mei2', 30, 45)]},
+  {at: 480, dur: 120, month: 'MEI', l1: 'KE PENTAS DUNIA', l2: 'WORLD SUMMIT\nAWARDS 2025', shots: [V('r_wsa', 0, 120)]},
   {at: 600, dur: 105, month: 'SEP', l1: 'KELAS DIGITAL', l2: 'AI & IKLAN ONLINE', shots: [V('r_sep', 0, 45), P('sep1', 45, 30), P('sep2', 75, 30, 2)]},
   {at: 705, dur: 120, month: 'OKT', l1: 'TURUN PADANG', l2: 'JUMPA USAHAWAN', shots: [P('okt1', 0, 45), P('okt2', 45, 45, 2), P('okt3', 90, 30)]},
-  {at: 825, dur: 45, month: 'NOV', l1: 'SHAPING IMPACT', l2: 'DI SEEDLAB', shots: [V('r_seed', 0, 45)]},
+  {at: 825, dur: 45, month: 'NOV', l1: 'SHAPING IMPACT', l2: 'BERSAMA SEEDLAB', shots: [V('r_seed', 0, 45)]},
   {at: 870, dur: 135, month: 'NOV', l1: 'SESI ONBOARDING', l2: 'COHORT 2', shots: [P('c2a', 0, 45), P('c2b', 45, 30, 2), V('s3a', 75, 30), P('c2c', 105, 30)]},
 ];
 const T = {title: 75, montage: 1005, count: 1080, cheer: 1155, end: 1215};
@@ -45,7 +45,7 @@ const Chapter: React.FC<{c: Chapter; i: number}> = ({c, i}) => {
   const f = useCurrentFrame();
   const flip = interpolate(f, [2, 13], [-90, 0], {...cl, easing: Easing.out(Easing.back(1.7))});
   const prog = interpolate(f, [4, 20], [Math.max(0, i - 1), i], {...cl, easing: Easing.inOut(Easing.cubic)}) / (CH.length - 1);
-  const size = c.l2.length > 17 ? 54 : c.l2.length > 13 ? 62 : 96;
+  const size = c.l2.includes('\n') ? 54 : c.l2.length > 13 ? 62 : 96;
   return <AbsoluteFill>
     {c.shots.map((s, k) => <Sequence key={k} from={s.at} durationInFrames={s.dur}><ShotView s={s} i={k} /></Sequence>)}
     <Flash color={i % 2 ? C.white : C.teal} />
@@ -57,7 +57,7 @@ const Chapter: React.FC<{c: Chapter; i: number}> = ({c, i}) => {
         </div>
         <div style={{display: 'flex', flexDirection: 'column', alignItems: 'flex-start'}}>
           <Plate bg={C.white} color={C.red} size={42} delay={5} rot={-2}>{c.l1}</Plate>
-          <Plate bg={C.teal} color={C.white} size={size} delay={9} rot={-2} style={{marginTop: 8, marginLeft: -4}}>{c.l2}</Plate>
+          <Plate bg={C.teal} color={C.white} size={size} delay={9} rot={-2} style={{marginTop: 8, marginLeft: -4}}><span style={{whiteSpace: 'pre'}}>{c.l2}</span></Plate>
         </div>
       </div>
       <div style={{position: 'relative', width: 760, height: 34, marginTop: 34}}>
