@@ -1,0 +1,69 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(../public/fonts/Anton.ttf)}
+@font-face{font-family:OS;font-weight:700;src:url(../public/fonts/OpenSans-Bold.ttf)}
+@font-face{font-family:OS;font-weight:800;src:url(../public/fonts/OpenSans-ExtraBold.ttf)}
+:root{--teal:#00A19C;--deep:#04403E;--red:#E3211C;--lime:#B6F03C}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:var(--h);overflow:hidden;position:relative;font-family:OS;font-weight:700;color:var(--deep);
+ background:radial-gradient(circle at 50% 42%,#12bdb5 0,var(--teal) 34%,#04706c 72%,var(--deep) 100%)}
+#bg{position:absolute;inset:0}
+#g{position:absolute;left:0;width:1080px;height:1350px;top:var(--top);transform:rotate(-3deg) scale(var(--s));transform-origin:50% 100%}
+#r{position:absolute;left:225px;width:630px;top:62px;height:971px;background:linear-gradient(180deg,#fff 0,#fff 80%,#e6ecec 94%,#b9c6c6 100%);
+ padding:54px 50px 0;text-align:center;filter:drop-shadow(0 26px 34px rgba(2,40,39,.38));
+ clip-path:polygon(var(--zig))}
+#w{position:absolute;inset:0;filter:drop-shadow(0 24px 30px rgba(2,40,39,.42))}
+.logo{height:62px;display:block;margin:0 auto}
+.meta{display:flex;justify-content:space-between;font-size:23px;margin-top:22px}
+hr{border:0;border-top:4px dashed #9db5b4;margin:18px 0}
+h1{font:400 62px/1.15 Anton;letter-spacing:.5px}
+.y{font:400 256px/1.06 Anton;color:var(--red);letter-spacing:0;margin:0}
+.i{display:flex;font-size:31px;line-height:1.55;align-items:baseline}
+.i b{width:92px;text-align:left;font-weight:800}.i span{flex:1;text-align:left}
+.t{display:flex;justify-content:space-between;align-items:baseline;font:400 45px/1.25 Anton}
+.bar{height:66px;margin:20px auto 0;width:100%}
+#d{position:absolute;left:150px;top:985px;width:780px;overflow:visible;filter:drop-shadow(0 20px 36px rgba(2,40,39,.5))}
+</style>
+<svg id="bg" preserveAspectRatio="xMidYMid slice"></svg>
+<div id="g">
+ <svg id="d" viewBox="0 0 780 900">
+  <defs>
+   <linearGradient id="rd" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff4a38"/><stop offset=".35" stop-color="#E3211C"/><stop offset="1" stop-color="#b91511"/></linearGradient>
+   <linearGradient id="bk" x1="0" x2="1"><stop offset="0" stop-color="#33393b"/><stop offset=".12" stop-color="#16191a"/><stop offset=".88" stop-color="#16191a"/><stop offset="1" stop-color="#33393b"/></linearGradient>
+   <linearGradient id="sc" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f5fbfb"/><stop offset="1" stop-color="#cfeeec"/></linearGradient>
+  </defs>
+  <rect x="30" y="170" width="720" height="900" rx="56" fill="url(#bk)"/>
+  <path d="M54 60Q58 14 108 14H672Q722 14 726 60L752 214Q754 236 730 236H50Q26 236 28 214Z" fill="url(#rd)"/>
+  <path d="M108 20H672Q706 20 716 44H64Q74 20 108 20Z" fill="#ff7a66" opacity=".55"/>
+  <rect x="62" y="34" width="656" height="24" rx="12" fill="#5c0806"/>
+  <image href="../public/brand/semart-logo.svg" x="250" y="88" width="280" height="88" preserveAspectRatio="xMidYMid meet" style="filter:brightness(0)"/>
+  <rect x="72" y="262" width="636" height="800" rx="26" fill="url(#sc)"/>
+  <circle cx="162" cy="318" r="23" fill="#00A19C"/><path d="M151 319l8 8 15-17" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="200" y="331" font-family="OS" font-weight="800" font-size="36" fill="#04403E">2027 berjaya dicetak!</text>
+ </svg>
+ <div id="w"><div id="r">
+  <img class="logo" src="../public/brand/semart-logo.svg">
+  <div class="meta"><span>RESIT NO. 2027</span><span>01/01/2027</span></div><hr>
+  <h1>SELAMAT TAHUN BARU</h1><div class="y">2027</div><hr>
+  <div class="i"><b>365×</b><span>Hari penuh peluang</span></div>
+  <div class="i"><b>12×</b><span>Bulan usaha tanpa henti</span></div>
+  <div class="i"><b>1×</b><span>Impian yang lebih besar</span></div><hr>
+  <div class="t"><span>SEMOGA</span><span>MURAH REZEKI!</span></div>
+  <svg class="bar" id="bar"></svg>
+ </div></div>
+</div>
+<script>
+const q=new URLSearchParams(location.search),H=+q.get('h')||1350;
+const R=document.documentElement.style;R.setProperty('--h',H+'px');
+R.setProperty('--s',H>1500?1.08:1);R.setProperty('--top',(H>1500?H-1350-200:0)+'px');
+let z=[];const n=30;for(let i=0;i<=n;i++)z.push(`${i/n*100}% ${i%2?14:0}px`);z.push('100% 100%','0 100%');R.setProperty('--zig',z.join(','));
+let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+let b='',x=0;while(x<530){const w=3+Math.floor(rnd()*4)*3;if(x+w>530)break;b+=`<rect x="${x}" width="${w}" height="66" fill="#04403E"/>`;x+=w+4+Math.floor(rnd()*3)*3}
+bar.setAttribute('viewBox',`0 0 ${x-4} 66`);bar.setAttribute('preserveAspectRatio','none');bar.innerHTML=b;
+// fireworks: strokes of cut paper radiating from three bursts, kept to the sides of the receipt
+bg.setAttribute('viewBox',`0 0 1080 ${H}`);let g='';const C=['#fff','#B6F03C','#E3211C','#FFC933'];
+const burst=(cx,cy,r,k,o)=>{for(let i=0;i<k;i++){const a=i/k*360;[[.34,.62,9],[.72,1,14]].forEach(([p,e,w],j)=>g+=`<g transform="translate(${cx} ${cy}) rotate(${a+j*180/k})"><path d="M0 ${-r*p}L${w/2} ${-r*e}L0 ${-r*e-w}L${-w/2} ${-r*e}Z" fill="${C[(i+j+o)%4]}"/></g>`)}};
+burst(118,H*.17,190,16,0);burst(985,H*.30,215,18,1);burst(70,H*.60,150,14,2);if(H>1500)burst(800,150,150,14,3);
+for(let i=0;i<46;i++){const X=rnd()*1080,Y=rnd()*H*.86,S=8+rnd()*13;g+=`<rect x="${X}" y="${Y}" width="${S}" height="${S*.55}" fill="${C[i%4]}" opacity=".9" transform="rotate(${rnd()*180} ${X} ${Y})"/>`}
+bg.innerHTML=g;
+</script>
