@@ -18,6 +18,7 @@ bash scripts/cut_recap.sh <folder klip & foto recap 2026>
 bash scripts/render.sh Recap2026 semart-recap-2026
 ```
 
+- Jalan cerita: sambungan poster tahun baru (resit 2027) → imbas kembali 2026 → "resit kenangan". Mesin 3D: `public/brand/pos-*.webp`, dari `poster/scene.py`.
 - Teks & masa: `src/Recap.tsx`. Muzik asal: `scripts/make_recap_music.py` (prop `track`: `pop` atau `afro`).
 - Hanya media yang dirakam pada 2026 digunakan; logo penaja dikeluarkan melalui crop.
 

@@ -23,18 +23,22 @@ h1{font:400 62px/1.15 Anton;letter-spacing:.5px}.en h1{font-size:78px}
 #s p{font-size:29px;margin-top:10px;color:#3d6d6b}
 #s .btn{margin:26px 40px 0;background:#E3211C;color:#fff;border-radius:26px;font-size:36px;font-weight:800;padding:24px}
 #s .b2{background:#04403E}
+/* recap reel: the screen carries the call to action */
+.recap #s img,.recap #s .c,.recap #s .btn{display:none}#s .cta{display:none}
+.recap #s .cta{display:block;font:400 108px/1.1 Anton;color:#E3211C;margin-top:34px}
 </style>
 <div id="r"><img class="logo" src="../public/brand/semart-logo.svg"><div class="meta"><span data-k="no"></span><span>01/01/2027</span></div><hr>
 <h1 data-k="h"></h1><div class="y">2027</div><hr>
 <div class="i"><b>365×</b><span data-k="a"></span></div><div class="i"><b>12×</b><span data-k="b"></span></div><div class="i"><b>1×</b><span data-k="c"></span></div><hr>
 <div class="t"><span data-k="t1"></span><span data-k="t2"></span></div><svg class="bar" id="bar"></svg></div>
 <div id="s"><div class="n"></div><div class="st"><span>12:00</span><span>100%</span></div><img src="../public/brand/semart-logo.svg">
+<div class="cta">JOM SAMBUNG 2027!</div>
 <div class="c"><div class="ok"><svg width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="30" fill="#00A19C"/><path d="M17 31l9 9 18-20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-k="ok"></span></div><p data-k="p"></p></div>
 <div class="btn" data-k="b1"></div><div class="btn b2" data-k="b2"></div></div>
 <script>
 const L={ms:{no:'RESIT NO. 2027',h:'SELAMAT TAHUN BARU',a:'Hari penuh peluang',b:'Bulan usaha tanpa henti',c:'Impian yang lebih besar',t1:'SEMOGA',t2:'MURAH REZEKI!',ok:'2027 berjaya dicetak!',p:'Resit untuk tahun terbaik anda',b1:'Mula jualan pertama',b2:'Cetak lagi'},
 en:{no:'RECEIPT NO. 2027',h:'HAPPY NEW YEAR',a:'Days of opportunity',b:'Months of hustle',c:'Even bigger dream',t1:'TOTAL',t2:'A GREAT YEAR!',ok:'2027 is ready!',p:'Your best year, now printing',b1:'Start first sale',b2:'Print again'}};
-const lang=new URLSearchParams(location.search).get('lang')||'ms';document.body.className=lang;
+L.recap=L.ms;const lang=new URLSearchParams(location.search).get('lang')||'ms';document.body.className=lang;
 document.querySelectorAll('[data-k]').forEach(e=>e.textContent=L[lang][e.dataset.k]);
 let z=[];for(let i=0;i<=32;i++)z.push(`${i/32*100}% ${i%2?13:0}px`);z.push('100% 100%','0 100%');document.documentElement.style.setProperty('--zig',z.join(','));
 let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;let b='',x=0;while(x<540){const w=3+Math.floor(rnd()*4)*3;if(x+w>540)break;b+=`<rect x="${x}" width="${w}" height="62" fill="#04403E"/>`;x+=w+4+Math.floor(rnd()*3)*3}

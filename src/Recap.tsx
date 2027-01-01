@@ -104,24 +104,27 @@ const Winner = () => {
     </div></>;
 };
 
-const PILE: [string, number][] = [['feb2', -4], ['okt1', 5], ['sep1', -3], ['c2c', 4], ['m5', -2]];
+/** Opens on the receipt from the New Year poster (already posted), then rewinds into 2026. */
+const PILE: [string, number][] = [['c2c', -4], ['okt1', 5], ['sep1', -3], ['feb2', 4]];
 const Hook = () => {
   const f = useCurrentFrame();
+  const out = interpolate(f, [32, 42], [0, 1], {...cl, easing: Easing.in(Easing.cubic)});
+  const z = interpolate(f, [0, 38], [0.96, 1.04], cl);
   return <AbsoluteFill style={{background: `linear-gradient(180deg, ${C.teal}, ${C.deep})`}}>
-    {PILE.map(([s, r], i) => <Sequence key={s} from={i * 15 - (i === 0 ? 20 : 0)}><Card src={s} w={940} h={842} rot={r} dur={90} dir={i % 2 ? -1 : 1} enter={8} /></Sequence>)}
-    <SafeBox>
-      <Plate bg={C.white} color={C.red} size={62} delay={-30}>IMBAS KEMBALI</Plate>
-      <div style={{marginTop: -4, transform: `scale(${1 + 0.05 * Math.max(0, 1 - (f % 15) / 6)})`}}><Big text="SEMART 2026" size={150} delay={-30} /></div>
-    </SafeBox>
+    <Img src={staticFile('brand/pos-2027.webp')} style={{position: 'absolute', left: 0, top: 400, width: 1080, transform: `translateY(${out * 1700}px) rotate(${-3 + out * 14}deg) scale(${z})`, transformOrigin: '50% 30%', filter: 'drop-shadow(0 26px 34px rgba(2,40,39,.45))'}} />
+    {f < 38 && <Confetti n={36} delay={-6} />}
+    {PILE.map(([s, r], i) => <Sequence key={s} from={38 + i * 9}><Card src={s} w={940} h={842} rot={r} dur={60} dir={-1} enter={7} /></Sequence>)}
+    <Sequence durationInFrames={38}><SafeBox><Big text="2027 DAH MULA!" size={122} delay={-30} /></SafeBox></Sequence>
+    <Sequence from={38}><SafeBox><Plate bg={C.white} color={C.red} size={92} delay={-3}>TAPI SEBELUM TU…</Plate></SafeBox></Sequence>
   </AbsoluteFill>;
 };
 
 const Title = () => <AbsoluteFill>
   <Clip src="s2b" dur={75} /><Scrim o={1} /><AbsoluteFill style={{background: `${C.deep}66`}} /><Confetti n={60} /><Flash />
   <SafeBox style={{justifyContent: 'center', paddingBottom: 120}}>
-    <Plate bg={C.red} color={C.white} size={64} delay={1}>SETAHUN BERSAMA</Plate>
-    <Big text="USAHAWAN" size={168} delay={4} stagger={0.8} />
-    <div style={{marginTop: -24}}><Big text="KITA!" size={168} delay={10} stagger={0.8} /></div>
+    <Plate bg={C.red} color={C.white} size={64} delay={1}>IMBAS KEMBALI</Plate>
+    <Big text="SEMART" size={168} delay={4} stagger={0.8} />
+    <div style={{marginTop: -40}}><Big text="2026" size={250} delay={9} stagger={0.8} /></div>
   </SafeBox>
 </AbsoluteFill>;
 
@@ -146,33 +149,50 @@ const Countdown = () => <AbsoluteFill>
 </AbsoluteFill>;
 const Cheer = () => <AbsoluteFill>
   <Clip src="cheer" dur={60} from={1.02} to={1.1} /><Scrim o={0.85} /><Confetti n={90} /><Flash />
-  <SafeBox style={{paddingTop: 10}}><Big text="TERIMA KASIH" size={136} delay={2} stagger={0.8} /><Plate bg={C.white} color={C.red} size={76} delay={9}>SEMUA USAHAWAN!</Plate></SafeBox>
+  <SafeBox style={{paddingTop: 10}}><Big text="TERIMA KASIH" size={136} delay={2} stagger={0.8} /><Plate bg={C.white} color={C.red} size={70} delay={9}>KERANA BERSAMA KAMI!</Plate></SafeBox>
 </AbsoluteFill>;
 
+/** The year printed as a receipt. Paper feeds up out of the slot, so the header shows first. */
+const SLOT = 902, PAPER = 616;
+const ITEMS = ['Onboarding Cohort 1 & 2', 'Kelas bisnes, TikTok & AI', 'World Summit Awards'];
 const End = () => {
-  const f = useCurrentFrame(); const a = usePop(24, 14, 150);
+  const f = useCurrentFrame();
   const wipe = interpolate(f, [0, 12], [-30, 130], {...cl, easing: Easing.out(Easing.cubic)});
+  const up = interpolate(f, [2, 14], [900, 0], {...cl, easing: Easing.out(Easing.back(1.1))});
+  const feed = interpolate(f, [12, 56], [0, PAPER], cl);
+  const jit = f > 12 && f < 56 ? (f % 2 ? 1.5 : -1.5) : 0;
+  const dash = <div style={{borderTop: '4px dashed #8fa9a8', margin: '11px 0'}} />;
   return <AbsoluteFill>
     <Clip src="cheer" dur={135} from={1.1} to={1.1} punch={false} />
     <AbsoluteFill style={{background: `linear-gradient(180deg, ${C.teal}, ${C.deep})`, clipPath: `polygon(0 0, ${wipe + 20}% 0, ${wipe - 10}% 100%, 0 100%)`}} />
-    <Confetti delay={2} n={60} />
-    <Sequence from={6}><Card src="group" w={860} h={505} rot={-2} dur={129} top={590} /></Sequence>
-    <SafeBox>
-      <Big text="SELAMAT" size={150} delay={4} /><Plate bg={C.white} color={C.red} size={80} delay={13} style={{marginTop: -8}}>TAHUN BARU 2027!</Plate>
-    </SafeBox>
-    <div style={{position: 'absolute', left: 0, width: 1080, top: 1142, display: 'flex', justifyContent: 'center', opacity: a, transform: `translateY(${(1 - a) * 50}px)`}}>
-      <Img src={staticFile('brand/semart-logo.svg')} style={{height: 90, filter: 'brightness(0) invert(1)'}} /></div>
+    <div style={{position: 'absolute', inset: 0, transform: `translate(${jit}px, ${up}px)`}}>
+      <Img src={staticFile('brand/pos-recap.webp')} style={{position: 'absolute', left: 0, top: SLOT - 1130, width: 1080, transform: 'scale(.88)', transformOrigin: '50% 1130px', maskImage: 'linear-gradient(180deg, #000 74%, transparent 94%)', filter: 'drop-shadow(0 26px 34px rgba(2,40,39,.5))'}} />
+      <div style={{position: 'absolute', left: 200, width: 680, top: 0, height: SLOT, overflow: 'hidden'}}>
+        <div style={{position: 'absolute', left: 45, width: 590, top: SLOT - feed, height: PAPER, filter: 'drop-shadow(0 10px 22px rgba(0,0,0,.4))'}}>
+          <div style={{height: '100%', boxSizing: 'border-box', padding: '28px 30px 0', background: 'linear-gradient(180deg, #fff 84%, #b9c6c6)', color: C.deep, fontFamily: 'OpenSans', fontWeight: 700, clipPath: `polygon(${Array.from({length: 31}, (_, i) => `${(i / 30) * 100}% ${i % 2 ? 12 : 0}px`).join(',')}, 100% 100%, 0 100%)`}}>
+            <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontFamily: 'Anton', fontWeight: 400, fontSize: 52, lineHeight: 1.25}}><span>RESIT KENANGAN</span><span style={{color: C.red}}>2026</span></div>
+            {dash}
+            <Img src={staticFile('clips/p_group.jpg')} style={{width: 530, height: 246, objectFit: 'cover', objectPosition: '50% 60%', borderRadius: 8, display: 'block'}} />
+            {dash}
+            {ITEMS.map((t) => <div key={t} style={{display: 'flex', justifyContent: 'space-between', fontSize: 31, lineHeight: 1.38}}><span>{t}</span><span style={{color: C.teal, fontWeight: 800}}>✓</span></div>)}
+            {dash}
+            <div style={{display: 'flex', justifyContent: 'space-between', fontFamily: 'Anton', fontWeight: 400, fontSize: 46, lineHeight: 1.2}}><span>JUMLAH</span><span style={{color: C.red}}>TAK TERNILAI!</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <Confetti delay={56} n={44} />
   </AbsoluteFill>;
 };
 
 const SFX: [string, number, number][] = [
-  ...[0, 15, 30, 45, 60].map((t): [string, number, number] => ['click', t, .5]), ['riser', 40, .25],
+  ['impact', 0, .35], ['kaching', 4, .25], ['whoosh', 32, .5], ...[38, 47, 56, 65].map((t): [string, number, number] => ['click', t, .5]), ['riser', 40, .25],
   ['impact', 75, .6], ['pop', 79, .35], ['pop', 85, .35],
   ...CH.flatMap((c, i): [string, number, number][] => [['whoosh', c.at - (i === 1 ? 14 : 6), .45], ...(i === 1 ? [] : [['pop', c.at + 9, .4] as [string, number, number]]), ...(i > 1 ? [['tick', c.at + 18, .3] as [string, number, number]] : []), ...c.shots.slice(1).map((s): [string, number, number] => ['click', c.at + s.at, .45])]),
   ['impact', 510, .5], ['ding', 520, .45], ['printer', 752, .4], ['kaching', 772, .25],
   ...M.map((_, i): [string, number, number] => ['whoosh', T.montage + i * 15 - 6, .35]),
   ['pop', T.count + 10, .55], ['pop', T.count + 34, .6], ['pop', T.count + 54, .7], ['riser', T.count + 39, .3],
-  ['impact', T.cheer, .7], ['whoosh', T.end - 6, .5], ['impact', T.end, .3], ['pop', T.end + 13, .4], ['kaching', T.end + 26, .22],
+  ['impact', T.cheer, .7], ['whoosh', T.end - 6, .5], ['impact', T.end, .3], ['printer', T.end + 12, .5], ['kaching', T.end + 58, .35],
 ];
 
 export const Recap: React.FC<{music: boolean; showSafeZone: boolean; track?: 'pop' | 'afro'}> = ({music, showSafeZone, track = 'pop'}) => <AbsoluteFill style={{background: C.deep}}>

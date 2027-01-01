@@ -1,5 +1,6 @@
 """Blender (pip install bpy) scene: semart POS printing the 2027 receipt.
 Usage: python poster/scene.py <texture dir> <lang> <out.png> [scale %] [samples]
+lang 'recap' leaves the paper out: src/Recap.tsx prints its own receipt.
 1 unit = 110 px of the 1080 px poster. y=0 is the paper slot; x right, y up, z to the viewer."""
 import bpy,bmesh,math,sys
 from mathutils import Matrix
@@ -70,8 +71,7 @@ sheet('screen',7.12,[(-14.05,.064),(-.62,.064)],image_mat('scr',f'{TX}/screen-{L
 P=[]
 for i in range(161):
     y=.02+8.78*(i/160)**1.25;P.append((y,.0+1.72*(1-math.exp(-y/.42))+.16*math.sin(y*.75)-.0*y+ .55*max(0,(y-6.6)/2.2)**2))
-paper=image_mat('paper',f'{TX}/receipt-{LANG}.png',rough=.95,spec=.06)
-sheet('paper',5.82,P,paper,None,24,lambda u,v:.10*math.cos(u*math.pi)*v+.05*math.sin(v*7+u*2)*v)
+if LANG!='recap': sheet('paper',5.82,P,image_mat("paper",f"{TX}/receipt-{LANG}.png",rough=.95,spec=.06),None,24,lambda u,v:.10*math.cos(u*math.pi)*v+.05*math.sin(v*7+u*2)*v)
 # lights
 def area(loc,size,power,color=(1,1,1),sy=None):
     l=bpy.data.lights.new('a','AREA');l.energy=power;l.color=color;l.size=size
